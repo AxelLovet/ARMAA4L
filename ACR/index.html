@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formation ACR Arma 3</title>
+<meta name="description" content="Apprends la réanimation d'un arrêt cardiaque pour ton jeu de rôle Arma 3 : patient en 3D, chaque geste dans l'ordre, puis quatre interventions à mener toi-même.">
+<meta name="theme-color" content="#1b2a55">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="Formation ACR Arma 3"><meta property="og:description" content="Apprends la réanimation d'un arrêt cardiaque pour ton jeu de rôle Arma 3 : patient en 3D, chaque geste dans l'ordre, puis quatre interventions à mener toi-même."><meta property="og:image" content="https://axellovet.github.io/ARMAA4L/ACR/apercu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://axellovet.github.io/ARMAA4L/ACR/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-180.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}</style>
+<style>
+:root{--bg:#fbf6e6;--ink:#1a2443;--mut:#535a72;--line:#d9cfb1;--r:#b52c08;--ok:#0a6151;--y:#dde62b;--o:#f0441a;--n:#1b2a55;--c:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}html{scrollbar-width:thin}
+body{margin:0;color-scheme:light;background:#e9d9b4;color:var(--ink);font:17px/1.45 Barlow,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--c);font-weight:700;line-height:1.04;margin:0;text-wrap:balance}p{margin:0 0 10px}
+button{font:600 17px/1.2 Barlow,"Segoe UI",sans-serif;min-height:46px;padding:10px 16px;border:2px solid var(--ink);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}button:hover:not(:disabled){background:#1a24431c}
+button.p{background:var(--n);color:#fff;border-color:var(--n)}button.p:hover:not(:disabled){background:#2c4080}button.z{background:var(--o);border-color:var(--o);color:#fff}button.z:hover:not(:disabled){background:#d93a13}button:disabled{opacity:.42;cursor:not-allowed}button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--o);outline-offset:2px}[hidden]{display:none!important}.good{color:var(--ok);font-weight:600}.bad{color:var(--r);font-weight:600}.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="cv" role="img" aria-label="Patient en 3D allongé au sol, équipe SAMU autour"></canvas>
+<div id="lab" aria-hidden="true"></div>
+
+<style>
+#lab{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}.lb{position:absolute;left:0;top:0;font-weight:600;font-size:16px;white-space:nowrap}.lb i{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--o);border:3px solid #fff;left:-8px;top:-8px}.lb b{position:absolute;left:16px;top:-34px;background:var(--n);color:#fff;padding:5px 11px;border-radius:7px}.lb.g b{left:auto;right:16px}.lb::before{content:"";position:absolute;width:22px;height:2px;background:var(--n);transform-origin:0 0;transform:rotate(-45deg)}.lb.g::before{transform:rotate(-135deg)}
+.cp{position:absolute;left:0;top:0}.cp span{position:absolute;transform:translate(-50%,-100%);background:#fff;border:2px solid var(--n);border-radius:20px;padding:4px 14px;font-weight:700;font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}.cp.i span{background:#2f86b8;border-color:#fff;color:#fff}
+header{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:center;gap:6px;padding:10px max(16px,2.4vw);pointer-events:none}header>*{pointer-events:auto}
+.tabs{display:flex;background:var(--bg);border-radius:10px;padding:4px;box-shadow:0 2px 10px #5a451633}.tabs button{border:0;min-height:44px;padding:8px 16px}.tabs button[aria-pressed=true]{background:var(--n);color:#fff}
+#rail{position:fixed;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:grid}#rail button{border:0;min-height:0;padding:7px 8px;display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:15px;background:none}#rail button::after{content:"";width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--n);flex:none}#rail button.on::after{background:var(--o);transform:scale(1.35)}#rail span{opacity:0;background:var(--n);color:#fff;padding:3px 9px;border-radius:6px;transition:opacity .15s}#rail:hover span,#rail button:focus-visible span{opacity:1}
+@media(max-width:760px){#rail{display:none}}
+#form{position:relative;z-index:3;pointer-events:none}#form section>*{pointer-events:auto}
+.hero{height:125vh;height:125svh;padding:clamp(84px,14vh,150px) max(16px,5vw) 0}.hero>div{max-width:520px}h1{font-size:clamp(44px,6.4vw,76px)}.hero p{font-size:20px;margin:16px 0 20px;max-width:33ch;font-weight:500}
+.hint{display:flex;align-items:center;gap:12px;font-weight:600;margin-top:22px}.hint i{width:26px;height:42px;border:3px solid var(--ink);border-radius:14px;position:relative}.hint i::after{content:"";position:absolute;left:8.5px;top:7px;width:3px;height:9px;border-radius:2px;background:var(--o);animation:mo 1.6s infinite}@keyframes mo{60%,100%{transform:translateY(14px);opacity:0}}
+.ch{padding:0 max(16px,5vw)}.card{position:sticky;width:min(410px,100%);background:var(--bg);border-radius:14px;padding:24px 26px;box-shadow:0 10px 34px #5a451640;pointer-events:auto}.card h2{font-size:38px;margin-bottom:14px}
+.st{border-top:2px solid var(--line);padding:11px 0;opacity:.45;transition:opacity .3s}.st p{margin:0}.st b{display:block;font-size:19px;line-height:1.25}.st.on{opacity:1;border-color:var(--o)}.st.vu{opacity:.8}.st .d{display:none}.st.on .d{display:block}.nb{display:none}
+.x{margin-top:12px}.big{width:100%;min-height:72px;font-size:21px;touch-action:none;user-select:none;-webkit-user-select:none}
+.fr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:8px;text-align:center;font-size:14px;font-weight:600}.fr span{background:#efe6cb;border-radius:5px;padding:7px 1px}.fr .c{background:var(--n);color:#fff}.fr .a{background:var(--o);color:#fff}.fr .m{background:var(--y)}
+@media(max-width:760px){.tabs button{padding:8px 11px;font-size:16px}.hero p{font-size:18px}.card{padding:16px 18px 18px;width:100%}.card h2{font-size:29px;margin-bottom:6px;padding-right:56px}.st{display:none;border:0;padding:2px 0 0}.st.on{display:block}.nb{display:block;position:absolute;right:18px;top:20px;font-weight:600;color:var(--mut)}}
+</style>
+<header><div class="tabs" role="group" aria-label="Mode"><button id="tF" aria-pressed="true">Formation</button><button id="tI" aria-pressed="false">Intervention</button><button id="tQ" aria-pressed="false">Quiz</button></div></header>
+<div id="rail"></div>
+<main id="form">
+<section class="hero" id="accueil"><div><h1>Il ne respire plus. À toi.</h1><p>Descends avec la molette ou le doigt : la caméra s'approche du patient et montre chaque geste, dans l'ordre.</p><div class="row"><button class="z" id="hI">Passer à l'intervention</button></div><div class="hint"><i></i>Fais défiler</div></div></section>
+<div id="chs"></div>
+
+<style>
+.fin{background:var(--y);padding:clamp(40px,6vw,80px) max(16px,5vw);position:relative;z-index:4}.fin>div{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}.fin h2{font-size:clamp(36px,4.6vw,52px);margin-bottom:10px}#qQ{font-size:clamp(26px,3vw,34px);min-height:2.1em}#qO{display:grid;gap:10px;align-content:start}#qO button{text-align:left;font-weight:500}#qO .g{background:#064f40;border-color:#064f40;color:#fff;opacity:1}#qO .b{background:#a32000;border-color:#a32000;color:#fff;opacity:1}
+.fin.n{background:var(--n);color:#fff}.fin.n pre{white-space:pre-wrap;font:16px/1.55 Barlow,sans-serif;margin:0;background:#26376b;border-radius:12px;padding:20px}.fin.n button{border-color:#fff;color:#fff}
+@media(max-width:760px){.fin>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fin" id="quiz"><div><div><h2>Vérifie que c'est acquis</h2><p id="qC"></p><h3 id="qQ"></h3><p id="qE" aria-live="polite" style="font-size:19px;min-height:4.6em;margin-top:14px"></p><button class="p" id="qN" hidden>Question suivante</button></div><div id="qO"></div></div></section>
+<section class="fin n"><div><div><h2>Le bilan à la régulation</h2><p>Annonce l'arrêt et demande du renfort dès que tu l'as reconnu. Un bilan court suit dans les 10 minutes, le bilan complet au départ.</p><button id="bC">Copier le bilan</button></div><pre id="bil">Régulation, ici équipe SMUR [indicatif], bilan d'arrêt cardiaque.
+Patient : [homme / femme], environ [âge] ans, à [lieu].
+Effondrement à [heure], massé par témoin : [oui / non].
+No-flow [..] min, low-flow [..] min. Antécédents et traitements : [..].
+Début de réanimation à [heure]. Rythme initial : [FV / TV / asystolie / AESP].
+[n] chocs, adrénaline [n] mg, amiodarone [dose] mg, voie [IV / IO], [ballon-masque / i-gel / intubé].
+Reprise d'activité circulatoire à [heure] / réanimation en cours.
+TA [..], FC [..], SpO₂ [..], EtCO₂ [..], Glasgow [..]. ECG 12 dérivations : [..].
+Cause suspectée : [..]. Je demande [vecteur / destination].</pre></div></section>
+</main>
+
+<style>
+#jeu{position:fixed;inset:0;z-index:3;pointer-events:none}#jeu>*{pointer-events:auto}
+#def{position:absolute;right:16px;top:14px;width:330px;background:linear-gradient(#26376b,#1b2a55);border-radius:16px;padding:12px;color:#fff;box-shadow:0 8px 26px #1b2a5566}#ecg{width:100%;height:112px;display:block;border-radius:8px;background:#05100d}.vt{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;font-size:14px;color:#c9d1ea;padding:8px 4px}.vt b{display:block;font:700 27px/1 var(--c);color:#fff;font-variant-numeric:tabular-nums}.vt .w{color:#ff9a78}
+#def .k{display:grid;grid-template-columns:1fr 1fr;gap:8px}#def button{border-color:#6f7fb5;color:#fff;padding:8px 10px}#def button:hover:not(:disabled){background:#3b4d88}#def .z{border-color:var(--o)}#def .z:not(:disabled){animation:pu 1s infinite}@keyframes pu{50%{box-shadow:0 0 0 6px #f0441a66}}
+#cons{position:absolute;left:max(16px,2.4vw);top:78px;width:min(400px,calc(100% - 380px));background:var(--y);border-radius:12px;padding:13px 17px;font-weight:600;font-size:18px;box-shadow:0 6px 20px #5a451633}
+#msg{position:absolute;left:50%;transform:translateX(-50%);bottom:176px;background:var(--n);color:#fff;padding:11px 18px;border-radius:10px;font-weight:600;max-width:min(560px,92vw);text-align:center;transition:opacity .25s;pointer-events:none}#msg.e{background:#a32000}
+#bas{position:absolute;left:0;right:0;bottom:0;padding:0 max(16px,2.4vw) 14px;display:grid;gap:10px;pointer-events:none}#bas>*{pointer-events:auto}
+#eq{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;justify-self:center}#eq button{background:var(--bg);box-shadow:0 3px 12px #5a451640}#eq .z{background:var(--o)}#eq .p{background:var(--n)}#eq .y{background:var(--y)}
+#sac{display:flex;gap:6px;overflow-x:auto;background:var(--bg);border-radius:14px;padding:8px;justify-self:center;max-width:100%;box-shadow:0 6px 24px #5a451650;touch-action:pan-x}#sac button{flex:1 1 80px;width:80px;min-width:67px;max-width:92px;height:88px;border:2px solid transparent;padding:5px 1px;font:600 16px/1.05 var(--c);display:grid;grid-template-rows:44px 1fr;justify-items:center;align-items:center;user-select:none;-webkit-user-select:none;touch-action:pan-x}#sac svg{width:40px;height:40px;pointer-events:none}#sac button[aria-pressed=true]{background:var(--n);color:#fff}#sac button.cue{border-color:var(--o)}#sac button.fait{opacity:.4}
+#gh{position:fixed;z-index:9;left:0;top:0;width:52px;height:52px;margin:-26px;pointer-events:none;background:var(--bg);border-radius:50%;padding:7px;box-shadow:0 4px 14px #1b2a5566;border:2px solid var(--n)}
+.tk{position:absolute;left:0;top:0}.tk>span{position:absolute;transform:translate(-50%,-140%);background:var(--bg);border-radius:9px;padding:7px 12px;font-weight:600;font-size:16px;white-space:nowrap;box-shadow:0 3px 12px #5a451650}.tk em{display:block;height:6px;border-radius:3px;background:#e3d9bb;margin-top:5px;overflow:hidden}.tk em i{display:block;height:100%;background:var(--o)}
+.pan{position:absolute;inset:0;display:grid;place-items:center;background:#1b2a55b8;padding:70px 16px 16px;overflow:auto;z-index:8}.pan>div{background:var(--bg);border-radius:16px;padding:clamp(20px,3vw,34px);width:min(860px,100%)}.pan h2{font-size:clamp(34px,4.6vw,48px);margin-bottom:8px}
+#cas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}#cas button{text-align:left;font-weight:500;display:block;padding:16px;font-size:16px}#cas b{display:block;font:700 27px/1.05 var(--c);margin-bottom:5px}#cas em{font-style:normal;font-weight:600;color:var(--ok);display:block}@media(max-width:560px){#cas{grid-template-columns:minmax(0,1fr)}#cas button{padding:11px 14px}}
+.op{display:flex;gap:18px;flex-wrap:wrap}.op label{display:flex;gap:9px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.op input{width:22px;height:22px;accent-color:var(--n)}.op select{font:600 16px Barlow,sans-serif;min-height:40px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);padding:0 8px}
+#mini{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);background:var(--bg);border-radius:14px;padding:18px 20px;width:min(380px,92vw);text-align:center;box-shadow:0 12px 40px #1b2a5570;z-index:5}#mini h3{font-size:27px;margin-bottom:4px}.jau{position:relative;height:34px;border-radius:8px;background:#e3d9bb;margin:12px 0;overflow:hidden}.jau i{position:absolute;top:0;bottom:0;background:#1f9c7e}.jau b{position:absolute;top:0;bottom:0;width:5px;margin-left:-2px;background:var(--o)}
+#deb ul{list-style:none;margin:14px 0;padding:0;columns:2 300px;column-gap:32px}#deb li{break-inside:avoid;padding:7px 0;border-top:1px solid var(--line);font-size:16px}#deb li b{display:block}#deb details{margin:0 0 16px}#deb summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:9px}#deb ol{list-style:none;padding:0;margin:0;max-height:240px;overflow:auto;font-size:16px}#deb ol li{padding:4px 0}
+#fl{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7;transition:opacity .35s}
+@media(max-width:760px){#def{left:8px;right:8px;top:66px;width:auto;padding:8px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 8px}#ecg{height:64px}.vt{grid-column:1;padding:5px 2px 0;font-size:13px}.vt b{font-size:21px}#def .k{grid-column:2;grid-row:1/3;gap:5px;align-content:center}#def button{font-size:15px;padding:4px;min-height:44px}#def .k button:first-child,#def .k .z{grid-column:1/-1}#def .k #dX{grid-column:1/-1}#cons{top:auto;bottom:174px;left:8px;right:8px;width:auto;font-size:16px;padding:9px 13px}#msg{bottom:240px;width:max-content}#bas{padding:0 8px 8px;gap:7px}#sac button{flex:none;width:74px;height:80px}#eq{flex-wrap:nowrap;gap:6px}#eC{display:none}#sac{justify-self:stretch}#eq button{padding:8px 11px;font-size:16px;white-space:nowrap}}
+</style>
+<div id="jeu" hidden>
+<div id="def" role="group" aria-label="Défibrillateur"><canvas id="ecg" role="img" aria-label="Tracé"></canvas><div class="vt"><div><b id="v1">0:00</b>chrono</div><div><b id="v2">–</b>EtCO₂</div><div><b id="v3">0</b>chocs</div></div><div class="k"><button id="dC">Charger 150 J</button><button id="dZ" class="z" disabled>Choc</button><button id="dX" style="grid-column:1/-1" hidden>Annuler la charge</button></div></div>
+<div id="cons" aria-live="polite"></div><div id="msg" aria-live="assertive" style="opacity:0"></div>
+<div id="mini" hidden><h3 id="mH"></h3><p id="mP" style="margin:0"></p><div class="jau"><i id="mZ"></i><b id="mA"></b></div><button class="z" id="mB" style="width:100%">Piquer</button></div>
+<div id="bas"><div id="eq"><button id="eS"></button><button id="eR" class="y">Relais masseur</button><button id="eC">Recentrer</button><button id="eM">Menu</button></div><div id="sac" role="group" aria-label="Sac d'intervention"></div></div>
+<div class="pan" id="menu"><div><h2>Choisis ton intervention</h2><p>Prends un outil dans le sac, puis clique ou dépose-le au bon endroit sur le patient. Tes équipiers prennent le relais quand il le faut.</p><div id="cas"></div><div class="op"><label><input type="checkbox" id="oA" checked>Me guider pas à pas</label><label><input type="checkbox" id="oS">Son</label><label>Vitesse du temps <select id="oV"><option value="2">×2</option><option value="4" selected>×4</option><option value="8">×8</option></select></label><button id="oR" hidden>Reprendre</button></div></div></div>
+<div class="pan" id="deb" hidden><div id="debC"></div></div>
+</div>
+<div id="gh" hidden></div><div id="fl"></div>
+<div id="att" style="position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600">Chargement du patient…</div>
+<noscript><p style="position:fixed;inset:auto 16px 16px;background:#fff;padding:14px;border-radius:9px">Active JavaScript dans ton navigateur pour lancer la formation.</p></noscript>
+<script src="three.min.js"></script><script src="ambulance.js?v=1"></script><script src="scene.js?v=1"></script><script src="app.js?v=1"></script></body></html>
