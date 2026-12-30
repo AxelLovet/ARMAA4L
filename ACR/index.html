@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="2026-12-30-4">
+<script>/* si une version plus récente est en ligne, la charger tout de suite au lieu d'attendre le cache */
+(()=>{const v=document.querySelector('meta[name=version]').content;fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const m=/name="version" content="([^"]+)"/.exec(t);if(!m||m[1]===v)return;try{if(sessionStorage.getItem('maj')===m[1])return;sessionStorage.setItem('maj',m[1])}catch{return}location.reload()}).catch(()=>{})})()</script>
 <title>Formation ACR Arma 3</title>
 <meta name="description" content="Apprends la réanimation d'un arrêt cardiaque pour ton jeu de rôle Arma 3 : patient en 3D, chaque geste dans l'ordre, puis quatre interventions à mener toi-même.">
 <meta name="theme-color" content="#1b2a55">

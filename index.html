@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="2026-12-30-4">
+<script>/* si une version plus récente est en ligne, la charger tout de suite au lieu d'attendre le cache */
+(()=>{const v=document.querySelector('meta[name=version]').content;fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const m=/name="version" content="([^"]+)"/.exec(t);if(!m||m[1]===v)return;try{if(sessionStorage.getItem('maj')===m[1])return;sessionStorage.setItem('maj',m[1])}catch{return}location.reload()}).catch(()=>{})})()</script>
 <title>SAMU 99, séquence ACR complète</title>
 <meta name="description" content="La séquence ACR complète du SAMU 99, pour le serveur A4L sur Arma 3.">
 <meta property="og:type" content="website"><meta property="og:title" content="SAMU 99, séquence ACR complète"><meta property="og:description" content="La séquence ACR complète du SAMU 99, pour le serveur A4L sur Arma 3."><meta property="og:image" content="https://axellovet.github.io/ARMAA4L/accueil/banniere.jpg"><meta property="og:url" content="https://axellovet.github.io/ARMAA4L/"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1b2a55">
