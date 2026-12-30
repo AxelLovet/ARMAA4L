@@ -16,7 +16,7 @@ button{font:600 17px/1.2 Barlow,"Segoe UI",sans-serif;min-height:46px;padding:10
 button.p{background:var(--n);color:#fff;border-color:var(--n)}button.p:hover:not(:disabled){background:#2c4080}button.z{background:var(--o);border-color:var(--o);color:#fff}button.z:hover:not(:disabled){background:#d93a13}button:disabled{opacity:.42;cursor:not-allowed}button[aria-pressed=true]{background:var(--ink);color:#fff}
 :focus-visible{outline:3px solid var(--o);outline-offset:2px}[hidden]{display:none!important}.good{color:var(--ok);font-weight:600}.bad{color:var(--r);font-weight:600}.mut{color:var(--mut)}.row{display:flex;flex-wrap:wrap;gap:10px}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.calme *,.calme *::before,.calme *::after{animation:none!important;transition:none!important}
 </style></head><body>
 <canvas id="cv" role="img" aria-label="Patient en 3D allongé au sol, équipe SAMU autour"></canvas>
 <div id="lab" aria-hidden="true"></div>
@@ -31,11 +31,11 @@ header{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:ce
 #form{position:relative;z-index:3;pointer-events:none}#form section>*{pointer-events:auto}
 .hero{height:125vh;height:125svh;padding:clamp(84px,14vh,150px) max(16px,5vw) 0}.hero>div{max-width:520px}h1{font-size:clamp(44px,6.4vw,76px)}.hero p{font-size:20px;margin:16px 0 20px;max-width:33ch;font-weight:500}
 .hint{display:flex;align-items:center;gap:12px;font-weight:600;margin-top:22px}.hint i{width:26px;height:42px;border:3px solid var(--ink);border-radius:14px;position:relative}.hint i::after{content:"";position:absolute;left:8.5px;top:7px;width:3px;height:9px;border-radius:2px;background:var(--o);animation:mo 1.6s infinite}@keyframes mo{60%,100%{transform:translateY(14px);opacity:0}}
-.ch{padding:0 max(16px,5vw)}.card{position:sticky;width:min(410px,100%);background:var(--bg);border-radius:14px;padding:24px 26px;box-shadow:0 10px 34px #5a451640;pointer-events:auto}.card h2{font-size:38px;margin-bottom:14px}
-.st{border-top:2px solid var(--line);padding:11px 0;opacity:.45;transition:opacity .3s}.st p{margin:0}.st b{display:block;font-size:19px;line-height:1.25}.st.on{opacity:1;border-color:var(--o)}.st.vu{opacity:.8}.st .d{display:none}.st.on .d{display:block}.nb{display:none}
+.ch{padding:0 max(16px,5vw)}.card{position:sticky;width:min(410px,100%);background:var(--bg);border-radius:14px;padding:24px 26px;box-shadow:0 10px 34px #5a451640;pointer-events:auto;will-change:transform}.card h2{font-size:38px;margin-bottom:14px}
+.st{border-top:2px solid var(--line);padding:11px 0;opacity:.45;transition:opacity .3s}.st p{margin:0}.st b{display:block;font-size:19px;line-height:1.25}.st.on{opacity:1;border-color:var(--o)}.st.vu{opacity:.8}.st .d{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.3,.7,.2,1),opacity .35s,visibility .35s}.st .d>div{min-height:0;overflow:hidden}.st.on .d{grid-template-rows:1fr;opacity:1;visibility:visible}.mes *{transition:none!important;animation:none!important}.lb{animation:lbi .3s backwards}@keyframes lbi{from{opacity:0}}.nb{display:none}
 .x{margin-top:12px}.big{width:100%;min-height:72px;font-size:21px;touch-action:none;user-select:none;-webkit-user-select:none}
 .fr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:8px;text-align:center;font-size:14px;font-weight:600}.fr span{background:#efe6cb;border-radius:5px;padding:7px 1px}.fr .c{background:var(--n);color:#fff}.fr .a{background:var(--o);color:#fff}.fr .m{background:var(--y)}
-@media(max-width:760px){.tabs button{padding:8px 11px;font-size:16px}.hero p{font-size:18px}.card{padding:16px 18px 18px;width:100%}.card h2{font-size:29px;margin-bottom:6px;padding-right:56px}.st{display:none;border:0;padding:2px 0 0}.st.on{display:block}.nb{display:block;position:absolute;right:18px;top:20px;font-weight:600;color:var(--mut)}}
+@media(max-width:760px){.tabs button{padding:8px 11px;font-size:16px}.hero p{font-size:18px}.card{padding:16px 18px 18px;width:100%}.card h2{font-size:29px;margin-bottom:6px;padding-right:56px}.st{display:none;border:0;padding:2px 0 0}.st.on{display:block;animation:lbi .35s}.nb{display:block;position:absolute;right:18px;top:20px;font-weight:600;color:var(--mut)}}
 </style>
 <header><div class="tabs" role="group" aria-label="Mode"><button id="tF" aria-pressed="true">Formation</button><button id="tI" aria-pressed="false">Intervention</button><button id="tQ" aria-pressed="false">Quiz</button></div></header>
 <div id="rail"></div>
@@ -49,7 +49,7 @@ header{position:fixed;z-index:6;top:0;left:0;right:0;display:flex;align-items:ce
 @media(max-width:760px){.fin>div{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="fin" id="quiz"><div><div><h2>Vérifie que c'est acquis</h2><p id="qC"></p><h3 id="qQ"></h3><p id="qE" aria-live="polite" style="font-size:19px;min-height:4.6em;margin-top:14px"></p><button class="p" id="qN" hidden>Question suivante</button></div><div id="qO"></div></div></section>
-<section class="fin n"><div><div><h2>Le bilan à la régulation</h2><p>Annonce l'arrêt et demande du renfort dès que tu l'as reconnu. Un bilan court suit dans les 10 minutes, le bilan complet au départ.</p><button id="bC">Copier le bilan</button></div><pre id="bil">Régulation, ici équipe SMUR [indicatif], bilan d'arrêt cardiaque.
+<section class="fin n"><div><div><h2>Le bilan à la régulation</h2><p>Annonce l'arrêt et demande du renfort dès que tu l'as reconnu. Un bilan court suit dans les 10 minutes, le bilan complet au départ.</p><button id="bC">Copier le bilan</button> <button id="bA" hidden></button></div><pre id="bil">Régulation, ici équipe SMUR [indicatif], bilan d'arrêt cardiaque.
 Patient : [homme / femme], environ [âge] ans, à [lieu].
 Effondrement à [heure], massé par témoin : [oui / non].
 No-flow [..] min, low-flow [..] min. Antécédents et traitements : [..].
@@ -90,4 +90,4 @@ Cause suspectée : [..]. Je demande [vecteur / destination].</pre></div></sectio
 <div id="gh" hidden></div><div id="fl"></div>
 <div id="att" style="position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:var(--n);color:#fff;padding:9px 16px;border-radius:9px;font-weight:600">Chargement du patient…</div>
 <noscript><p style="position:fixed;inset:auto 16px 16px;background:#fff;padding:14px;border-radius:9px">Active JavaScript dans ton navigateur pour lancer la formation.</p></noscript>
-<script src="three.min.js"></script><script src="ambulance.js?v=2"></script><script src="scene.js?v=2"></script><script src="app.js?v=2"></script></body></html>
+<script src="three.min.js"></script><script src="ambulance.js?v=3"></script><script src="scene.js?v=3"></script><script src="app.js?v=3"></script></body></html>
